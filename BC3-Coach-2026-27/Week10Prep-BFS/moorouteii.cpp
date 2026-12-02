@@ -34,9 +34,10 @@ int main()
         flights[a1].push_back(curr);
     }
 
-    for (auto& layover: layovers) {
+    for (auto& layover : layovers) {
         cin >> layover;
     }
+
     layovers[0] = 0;
 
     for (int i = 0; i < n; i++) {
@@ -45,10 +46,10 @@ int main()
         });
     }
 
-    vector<int> best(n, 1e9 + 7);
+    vector<int> best (n, 1e9 + 7);
     best[0] = 0;
 
-    vector<int> ptr(n, 0);
+    vector<int> ptr (n, 0);
     queue<int> q;
     q.push(0);
 
