@@ -75,3 +75,15 @@ int main()
         solve();
     }
 }
+
+
+/*
+
+Post Solve Notes
+
+1. Recorded for self-solving for 27 minutes w/ camera
+2. Used AI later
+
+Link: https://chatgpt.com/share/6b27628d-0a38-83e8-bf77-ebac0ace822e
+
+*/
