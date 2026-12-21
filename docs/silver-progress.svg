@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="363" viewBox="0 0 960 363" role="img" aria-labelledby="title desc">
+ <title id="title">Silver practice from August 8 to December 20, 2026</title>
+ <desc id="desc">33 solves on 26 days, including reviews. December 20 had two solves, Milk Sum and a review of Cake Game. 24 of 57 distinct problems have completed solutions.</desc>
+ <defs>
+  <linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#c5ecdf"/><stop offset="1" stop-color="#f2fbf8"/></linearGradient>
+  <style>text{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;fill:#455d62;font-size:14px}.title{fill:#123835;font-size:22px;font-weight:700}.number{fill:#06745d;font-weight:700;font-size:16px}.axis{font-size:13px;fill:#526568}.small{font-size:13px;font-weight:600}</style>
+ </defs>
+ <rect width="959" height="362" x=".5" y=".5" fill="#fff" stroke="#dce6e4" rx="15"/>
+ <text class="title" x="26" y="36">Silver practice</text>
+ <text text-anchor="end" class="number" x="932" y="35">24 / 57 distinct problems</text>
+ <path stroke="#07866e" stroke-width="3" d="M27 59h22"/>
+ <text x="57" y="64">Cumulative solves</text>
+ <rect x="208" y="52" width="9" height="13" rx="2" fill="#5886bd"/>
+ <text x="225" y="64">Daily solves</text>
+ <text x="932" y="64" text-anchor="end">Aug 8 – Dec 20, 2026</text>
+ <path fill="url(#area)" d="M56 225 H56 V217.06 H88.01 V213.09 H120.03 V205.15 H203.27 V201.18 H241.69 V197.21 H248.09 V193.24 H260.9 V189.27 H350.54 V185.3 H401.76 V181.33 H478.6 V177.36 H574.64 V173.39 H638.67 V169.42 H657.88 V165.45 H664.28 V157.51 H683.49 V145.6 H689.9 V137.66 H702.7 V133.69 H709.1 V129.72 H715.51 V125.75 H734.72 V121.78 H741.12 V117.81 H760.33 V113.84 H798.75 V109.87 H888.39 V105.9 H907.6 V101.93 H914 V93.99 V225 H56 Z"/>
+ <path d="M56 225H914" stroke="#d5e2df" stroke-dasharray="4 4"/><text class="axis" x="44" y="229.5" text-anchor="end">0</text>
+ <path d="M56 185.3H914" stroke="#d5e2df" stroke-dasharray="4 4"/><text class="axis" x="44" y="189.8" text-anchor="end">10</text>
+ <path d="M56 145.6H914" stroke="#d5e2df" stroke-dasharray="4 4"/><text class="axis" x="44" y="150.1" text-anchor="end">20</text>
+ <path d="M56 105.9H914" stroke="#d5e2df" stroke-dasharray="4 4"/><text class="axis" x="44" y="110.4" text-anchor="end">30</text>
+ <path d="M56 250H914" stroke="#d5e2df" stroke-dasharray="4 4"/><text class="axis" x="44" y="254.5" text-anchor="end">3</text>
+ <path d="M56 225 H56 V217.06 H88.01 V213.09 H120.03 V205.15 H203.27 V201.18 H241.69 V197.21 H248.09 V193.24 H260.9 V189.27 H350.54 V185.3 H401.76 V181.33 H478.6 V177.36 H574.64 V173.39 H638.67 V169.42 H657.88 V165.45 H664.28 V157.51 H683.49 V145.6 H689.9 V137.66 H702.7 V133.69 H709.1 V129.72 H715.51 V125.75 H734.72 V121.78 H741.12 V117.81 H760.33 V113.84 H798.75 V109.87 H888.39 V105.9 H907.6 V101.93 H914 V93.99" fill="none" stroke="#07866e" stroke-width="3" stroke-linejoin="round"/>
+ <circle cx="914" cy="93.99" r="5" fill="#07866e" stroke="white" stroke-width="2"/>
+ <text class="number" x="924" y="99">33</text>
+ <path d="M56 289H914" stroke="#d5e2df"/>
+ <text class="axis" x="44" y="293" text-anchor="end">0</text>
+ <g fill="#5886bd">
+  <rect x="53.75" y="263" width="4.5" height="26" rx="1.5"/>
+  <rect x="85.76" y="276" width="4.5" height="13" rx="1.5"/>
+  <rect x="117.78" y="263" width="4.5" height="26" rx="1.5"/>
+  <rect x="201.02" y="276" width="4.5" height="13" rx="1.5"/>
+  <rect x="239.44" y="276" width="4.5" height="13" rx="1.5"/>
+  <rect x="245.84" y="276" width="4.5" height="13" rx="1.5"/>
+  <rect x="258.65" y="276" width="4.5" height="13" rx="1.5"/>
+  <rect x="348.29" y="276" width="4.5" height="13" rx="1.5"/>
+  <rect x="399.51" y="276" width="4.5" height="13" rx="1.5"/>
+  <rect x="476.35" y="276" width="4.5" height="13" rx="1.5"/>
+  <rect x="572.39" y="276" width="4.5" height="13" rx="1.5"/>
+  <rect x="636.42" y="276" width="4.5" height="13" rx="1.5"/>
+  <rect x="655.63" y="276" width="4.5" height="13" rx="1.5"/>
+  <rect x="662.03" y="263" width="4.5" height="26" rx="1.5"/>
+  <rect x="681.24" y="250" width="4.5" height="39" rx="1.5"/>
+  <rect x="687.65" y="263" width="4.5" height="26" rx="1.5"/>
+  <rect x="700.45" y="276" width="4.5" height="13" rx="1.5"/>
+  <rect x="706.85" y="276" width="4.5" height="13" rx="1.5"/>
+  <rect x="713.26" y="276" width="4.5" height="13" rx="1.5"/>
+  <rect x="732.47" y="276" width="4.5" height="13" rx="1.5"/>
+  <rect x="738.87" y="276" width="4.5" height="13" rx="1.5"/>
+  <rect x="758.08" y="276" width="4.5" height="13" rx="1.5"/>
+  <rect x="796.5" y="276" width="4.5" height="13" rx="1.5"/>
+  <rect x="886.14" y="276" width="4.5" height="13" rx="1.5"/>
+  <rect x="905.35" y="276" width="4.5" height="13" rx="1.5"/>
+  <rect x="911.75" y="263" width="4.5" height="26" rx="1.5"/>
+ </g>
+ <g text-anchor="middle">
+  <text class="axis" x="56" y="310">Aug 8</text>
+  <text class="axis" x="209.67" y="310">Sep 1</text>
+  <text class="axis" x="299.31" y="310">Sep 15</text>
+  <text class="axis" x="401.76" y="310">Oct 1</text>
+  <text class="axis" x="491.4" y="310">Oct 15</text>
+  <text class="axis" x="600.25" y="310">Nov 1</text>
+  <text class="axis" x="689.9" y="310">Nov 15</text>
+  <text class="axis" x="792.34" y="310">Dec 1</text>
+  <text class="axis" x="914" y="310">Dec 20</text>
+ </g>
+ <rect x="1" y="323" width="958" height="38" rx="12" fill="#eef8f4"/>
+ <text class="small" x="26" y="347">12/20 · 2 solved</text><text x="168" y="347">Milk Sum (new) · Cake Game (review)</text>
+ <text class="small" x="932" y="347" text-anchor="end">26 active days · 33 solves including reviews</text>
+</svg>
