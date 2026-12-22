@@ -6,6 +6,8 @@
             "type": "shell",
             "command": "/opt/homebrew/bin/g++-15",
             "args": [
+                "-isysroot",
+                "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
                 "-mmacosx-version-min=15.0",
                 "-std=c++17",
                 "-O0",
@@ -30,6 +32,8 @@
             "label": "C/C++: g++-15 build active file",
             "command": "/opt/homebrew/bin/g++-15",
             "args": [
+                "-isysroot",
+                "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
                 "-mmacosx-version-min=15.0",
                 "-std=c++17",
                 "-fdiagnostics-color=always",

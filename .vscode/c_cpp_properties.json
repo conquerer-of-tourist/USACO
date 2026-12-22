@@ -4,6 +4,10 @@
     {
       "name": "macOS GCC 15",
       "compilerPath": "/opt/homebrew/bin/g++-15",
+      "compilerArgs": [
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk"
+      ],
       "intelliSenseMode": "macos-gcc-arm64",
       "cppStandard": "c++17",
       "cStandard": "c17",
