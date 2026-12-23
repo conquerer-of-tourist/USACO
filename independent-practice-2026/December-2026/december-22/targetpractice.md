@@ -57,10 +57,15 @@ vector<vector<int>> adj (p);
 
 Continuing from here, we can define two more data structures:
 1. The first one is going to be called `index`. We're going to start from the first fence post that we're given, and that fence post is just fence post 0. Its identification number, or ID, is just 0. What `index` represents is that it's going to tell us the order of the IDs of the fence posts in our traversal order.
+
 2. Our other vector of `long long` values is going to be `distance`, or `dist`, and it's going to have size `p`, the same as `index`. What this is going to store is the running distance of our polygon as we go through our traversal. This is going to yield our final value of perimeter, which is going to be the perimeter of the whole polygon.
+
 We can iterate with `for (int i = 0; i < p; i++)`. This is just going to go through every single fence post, and there are three main parts to what this `for` loop does:
+
 1. Setting the current index as `i`, because we know that, as we're traversing through the fence posts, each fence post has a specific seat in the traversal. Taking `index` of `cur` means that `i` will increase regularly, but `cur` is going to essentially jump around. The distance of `i` is going to become perimeter. Essentially, this is saying that `idx`, the vector itself, stores the order in which the traversal happens, but `distance` stores the total distance that you have covered until that specific farm post, not within the order of the traversal.
+
 2. Updating your perimeter and finding your next value. Since each fence post is connected to two other fence posts, one of them is the one that you just came from, which is the previous fence post. You can use your knowledge of that to find what your next fence post is going to be.
+
 That is all of this `for` loop.
 
 ```cpp
