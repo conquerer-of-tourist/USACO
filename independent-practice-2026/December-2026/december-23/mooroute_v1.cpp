@@ -60,16 +60,3 @@ int main()
         cout << '\n';
     }
 }
-
-/*
-
-Brute Force Version
-
-T1  (Sample) *
-T2  (Sample) *
-T3-5  (ST#1) *
-T6-20 (ST#2) X
-
-Theoretically this 20 minute solution would earn 333 * (3/18) = 55.5 ≈ 60 points.
-
-*/
