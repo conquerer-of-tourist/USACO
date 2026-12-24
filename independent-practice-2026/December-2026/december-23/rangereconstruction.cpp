@@ -28,17 +28,28 @@ int main()
     vector<ll> answer (n);
 
     answer[0] = 0;
-    answer[1] = ranges[0][1];
 
-    for (ll i = 2; i < n; i++) {
+    for (ll i = 1; i < n; i++) {
         ll thingie = ranges[i - 1][i];
         ll p1 = answer[i - 1] + thingie;
         ll p2 = answer[i - 1] - thingie;
 
         bool p1W = 1;
 
-        for (ll j = 0; j < i; j++) {
-            if (abs(p1 - answer[j]) > ranges[j][i]) p1W = 0;
+        // for (ll j = 0; j < i; j++) {
+        //     if (abs(p1 - answer[j]) > ranges[j][i]) p1W = 0;
+        // }
+
+        ll minimum = p1;
+        ll maximum = p1;
+        for (ll j = i - 1; j >= 0; j--) {
+            minimum = min(minimum, answer[j]);
+            maximum = max(maximum, answer[j]);
+
+            if (maximum - minimum != ranges[j][i]) {
+                p1W = 0;
+                break;
+            }
         }
 
         answer[i] = (p1W == 0) ? p2 : p1;
