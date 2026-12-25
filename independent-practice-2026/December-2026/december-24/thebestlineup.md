@@ -19,9 +19,19 @@ For the first value in the optimal that doesn't match the original array, my ori
 
 However, this has a logic error because, instead, if we move the 4 in front of the 2 (we swap the positions of 4 and the 2), this gives us a better answer: our original answer would have been $8, 7, 6, 4$, and our new answer would have been $8, 7, 6, 4, 2$.
 
-The greedy idea remains mostly the same in concept. It's just the way in which you check it. You still use the suffix max array. The suffix max array is still the backbone of the greedy algorithm, but the check that you use is slightly different. 
+The greedy idea remains mostly the same in concept. It's just the way in which you check it. You still use the suffix max array. The suffix max array is still the backbone of the greedy algorithm, but the check that you use is slightly different.
 
-## Original
+## Reflection Questions
+1. **Why does our connected greedy strategy work?**
+    a. **Purpose of moving a cow:** By moving a cow, we can ultimately reach a lexicographically greater solution than what would have been possible provided with the suffix maximum.
+    b. **Comparison of max of the skipped elements with the next suffix maximum:** By doing this comparison between the runs of `optimal sort`, `skipped elements`, `point of interest: the cow that we move` and the `suffix after this cow`, this tells us, if we move this cow to the front, will this enable us to have a better lexicographic possiblity occuring *after* the cow that we move?
+    c. **We use $\ge$** because lexicographic order also depends on the length.
+    d. Stopping at the first beneficial move is the best, because the suffix maximum can only decrease as we move toward the right. The earlier we make a beneficial move, the better it is, because we know that the cow that is taken out of the shadow has a higher score.
+
+2. Considerations
+    a. Given the array `[1, 3, 1, 2]`, moving the `2` is the best, since it removes the second `1` from a shadow and increases the length of the final answer, thus increasing the lexicographic greatness.
+
+## Original Code
 
 Part of Original Implementation (Wrong):
 
