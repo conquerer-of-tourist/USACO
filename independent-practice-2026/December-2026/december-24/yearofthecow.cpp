@@ -42,3 +42,12 @@ int main()
 
     cout << answer * 12 << '\n';
 }
+
+/*
+
+chta gpt
+discus
+https://chatgpt.com/share/6b2e07ef-0b3c-83e8-931c-df4b8e28af04
+yay
+
+*/
