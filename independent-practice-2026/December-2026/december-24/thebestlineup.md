@@ -8,7 +8,18 @@ Attempted on December 24th, 2026 w/o assistance; ultimately only passed the samp
 * Link: https://chatgpt.com/share/6b2db3ce-773c-83e8-9740-f8264f75392a
 
 ## Ideas
-* Utilize Suffix Maximum
+
+Okay, I originally tried to solve this problem completely myself without any assistance from AI, and it was going pretty well because I had figured out a nice (or as I thought was a nice) greedy solution. It worked for the sample test cases, and I was feeling pretty confident about it, but then it didn't end up passing any of the actual test cases.
+
+The main issue I had is: consider the array $[8, 7, 1, 2, 3, 6, 2, 4]$. Suppose this array is given as our input. If we sort it, we get 8, 7, 6, 4, 3, 2, 2, 1.
+
+Using my original solution, what I was going to do is: I first compare the original values to the values that are matched in the reverse-sorted array. Let's call this array optimal. As long as values in R, like A, spelled ARR, match optimal, then R[i] = B[i]. Essentially, we just match it over.
+
+For the first value in the optimal that doesn't match the original array, my original solution just took the position of that value in the original array and shifted it to, essentially, the position that comes right after the sorted values in our final answer B.
+
+However, this has a logic error because, instead, if we move the 4 in front of the 2 (we swap the positions of 4 and the 2), this gives us a better answer: our original answer would have been $8, 7, 6, 4$, and our new answer would have been $8, 7, 6, 4, 2$.
+
+The greedy idea remains mostly the same in concept. It's just the way in which you check it. You still use the suffix max array. The suffix max array is still the backbone of the greedy algorithm, but the check that you use is slightly different. 
 
 ## Original
 
