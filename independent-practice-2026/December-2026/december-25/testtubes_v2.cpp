@@ -107,3 +107,10 @@ int main()
         solve();
     }
 }
+
+/*
+
+Link: (Post-v1 code)
+> https://chatgpt.com/share/6b2f2e64-1b48-83e8-bda7-7d9fca3342a0
+
+*/
