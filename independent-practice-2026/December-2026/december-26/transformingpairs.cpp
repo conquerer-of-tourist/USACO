@@ -49,3 +49,10 @@ int main()
         solve();
     }
 }
+
+/*
+
+Info: (link to discussion)
+> https://chatgpt.com/share/6b30a114-94cc-83e8-80c0-914e5fdff588
+
+*/
