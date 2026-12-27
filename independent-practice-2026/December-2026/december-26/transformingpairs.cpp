@@ -20,13 +20,8 @@ void solve()
     
     ll answer = 0;
     while (true) {
-        if (a == c && b == d) {
-            cout << answer << '\n';
-            return;
-        }
-
-        if (c > d) {
-            swap(c, d);
+        if (a == c && b == d) { cout << answer << '\n'; return; }
+        if (c > d) { swap(c, d);
             swap(a, b);
         }
 
