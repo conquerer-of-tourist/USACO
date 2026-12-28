@@ -15,8 +15,8 @@
     --muted: #676459;
     --blue: #285a90;
     --ochre: #8b581f;
-    --gutter: clamp(18px, 3.5vw, 40px);
-    --gap: clamp(16px, 2.2vw, 26px);
+    --gutter: clamp(16px, 3vw, 28px);
+    --gap: clamp(12px, 1.8vw, 20px);
 }
 
 /* Use the capitalization of the original text. */
@@ -27,23 +27,10 @@
     text-transform: none !important;
 }
 
-
-:where(
-    html,
-    body,
-    body *:not(
-        .katex,
-        .katex *,
-        .MathJax,
-        .MathJax *,
-        .MathJax_Display,
-        .MathJax_Display *,
-        .MathJax_SVG,
-        .MathJax_SVG *,
-        mjx-container,
-        mjx-container *
-    )
-) {
+/* Let text inherit Inter so MathJax can measure and select its own fonts. */
+html, body, td, th,
+.problem-text,
+button, input, select, textarea, ::file-selector-button {
     font-family: "Inter", sans-serif !important;
 }
 
@@ -98,7 +85,7 @@ body {
     background: var(--sand);
     color: var(--ink);
     font-size: 16px;
-    line-height: 1.65;
+    line-height: 1.55;
 }
 
 ::selection {
@@ -114,16 +101,18 @@ body {
 }
 
 .shadow1 {
-    max-width: 1080px;
-    padding: 0 var(--gutter) 64px;
+    max-width: 1000px;
+    padding: 0 var(--gutter) 48px;
     box-sizing: border-box;
 }
 
 .shadow1 .content {
+    --header-gap: 48px;
+    --row-gap: var(--gap);
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
-    gap: var(--gap);
+    gap: var(--row-gap) var(--gap);
     text-align: left;
 }
 
@@ -141,84 +130,97 @@ body {
 
 /* Overview and FAQ have a sidebar. History has two equal columns. */
 .content:has(> div[style*="300px"]) > div[style*="550px"] {
-    flex: 2 1 480px;
+    flex: 2 1 500px;
 }
 
 .content > div[style*="300px"] {
-    flex: 1 1 300px;
+    flex: 1 1 280px;
 }
 
 .content > div[style*="430px"] {
     flex: 1 1 360px;
 }
 
-/* Masthead. Show the tree on the right of USACO's own banner. */
+/* Keep the title and navigation aligned beside the original 130px banner. */
 .content > a:has(> img[src$="usaco_logo.png"]) {
     position: absolute;
     z-index: 1;
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    width: 100%;
     height: 76px;
     color: var(--navy);
     text-decoration: none;
 }
 
-.content > a > img[src$="usaco_logo.png"] {
-    height: 43px;
-    width: 61px;
-    object-fit: cover;
-    object-position: 94% center;
-    mix-blend-mode: multiply;
+.content > a:has(> img[src$="usaco_logo.png"])::before {
+    content: "USA Computing Olympiad";
+    font-size: clamp(28px, 5.2vw, 46px);
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    font-weight: 700;
 }
 
-.content > a:has(> img[src$="usaco_logo.png"])::after {
-    content: "USACO";
-    margin-left: 9px;
-    font-size: 24px;
-    letter-spacing: -0.045em;
-    font-weight: 800;
+.content > a > img[src$="usaco_logo.png"] {
+    height: 130px;
+    width: 190px;
+    object-fit: cover;
+    object-position: 94% center;
+    align-self: flex-start;
 }
 
 .navbar {
     top: auto;
     width: 100%;
-    margin-bottom: 8px;
-    background: var(--paper);
-    box-shadow: 0 0 0 100vw var(--paper);
-    clip-path: inset(0 -100vw);
-    border-bottom: 1px solid var(--line);
+    padding: 76px 0 16px;
+    margin-bottom: calc(var(--header-gap) - var(--row-gap));
+    /* A single white fill keeps the bottom edge continuous across the viewport. */
+    border-image: linear-gradient(white, white) fill 0 / 0 / 0 100vw;
 }
 
 .navbar ul {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: flex-end;
-    min-height: 76px;
-    gap: 4px clamp(4px, 1.2vw, 18px);
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    width: min(670px, 100% - 215px);
+    box-sizing: border-box;
     margin: 0;
-    padding-left: 170px;
+    gap: 1px;
+    padding: 1px;
+    background: var(--line);
 }
 
 .navbar li a {
-    display: block;
+    display: grid;
+    place-items: center;
     float: none;
     width: auto;
+    height: 100%;
+    min-height: 36px;
+    box-sizing: border-box;
     margin: 0;
-    padding: 8px 10px;
+    padding: 4px 2px;
     border: 0;
-    border-radius: 7px;
-    background: transparent;
+    background: var(--paper);
     color: var(--navy);
     font-size: 15px;
     font-weight: 500;
+    line-height: 1.25;
     text-decoration: none;
+    outline-offset: -3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .navbar li a {
+        transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+    }
 }
 
 .navbar li a:hover,
 .navbar li a:focus-visible {
     background: var(--wash);
     color: var(--ochre);
+    box-shadow: inset 0 -2px var(--ochre);
 }
 
 a:any-link,
@@ -235,17 +237,22 @@ a:any-link:hover,
     text-decoration-color: currentColor;
 }
 
-/* Reading surfaces */
+/* Main content sits directly on the page. */
 .panel,
 .problem-text {
     box-sizing: border-box;
-    padding: var(--gutter);
-    background: var(--paper) !important;
-    border: 1px solid var(--line);
-    border-radius: 14px;
+    padding: 0;
+    background: transparent !important;
+    border: 0;
 }
 
-.panel + .panel {
+.panel p,
+.problem-text p {
+    margin-block: 0.8em;
+}
+
+/* The account and schedule panels can have a script between them. */
+.panel ~ .panel {
     margin-top: var(--gap);
 }
 
@@ -267,9 +274,9 @@ h1, h2, h3, h4 {
 }
 
 .panel h2 {
-    font-size: clamp(22px, 2.2vw, 27px);
+    font-size: clamp(21px, 2.1vw, 25px);
     line-height: 1.3;
-    margin: 1.4em 0 0.65em;
+    margin: 1.2em 0 0.5em;
 }
 
 .panel h2:first-child {
@@ -280,8 +287,8 @@ h1, h2, h3, h4 {
     font-weight: 600;
 }
 
-.panel img,
-.problem-text img {
+.panel img:not(.MathJax *),
+.problem-text img:not(.MathJax *) {
     max-width: 100%;
     height: auto;
     vertical-align: middle;
@@ -296,8 +303,12 @@ h1, h2, h3, h4 {
     max-width: 100%;
 }
 
-.content > div[style*="300px"] .panel {
-    padding: 24px;
+/* Keep cards for the account and schedule in the sidebar. */
+.content > div[style*="300px"] > .panel {
+    padding: 20px;
+    background: var(--paper) !important;
+    border: 1px solid var(--line);
+    border-radius: 11px;
     font-size: 14px;
 }
 
@@ -313,7 +324,7 @@ h1, h2, h3, h4 {
 }
 
 .content > div > h3 {
-    margin: 1.6em 0 0.5em;
+    margin: 1.35em 0 0.5em;
 }
 
 .content > div > h3 ~ p {
@@ -321,10 +332,13 @@ h1, h2, h3, h4 {
 }
 
 .panel.historypanel {
-    padding: 16px 20px;
-    margin: 10px 0;
+    padding: 12px 0;
+    margin: 0;
     color: var(--ink);
-    border-radius: 10px;
+}
+
+.historypanel + .historypanel {
+    border-top: 1px solid var(--line);
 }
 
 .panel .historypanel {
@@ -332,11 +346,6 @@ h1, h2, h3, h4 {
     align-items: center;
     gap: 16px;
     font-size: 14px;
-}
-
-.panel .historypanel:hover {
-    border-color: #bdad92;
-    background: #fcf8ef !important;
 }
 
 .historypanel > div:has(> h1) {
@@ -361,19 +370,21 @@ h1, h2, h3, h4 {
 
 /* Problem heading, actions and statement */
 .content:has(> #last-status) {
-    max-width: 940px;
+    --row-gap: 14px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    max-width: 920px;
     margin: auto;
-    row-gap: 20px;
 }
 
-.content:has(> #last-status) > div[style*="550px"] {
-    flex: 1 1 400px;
+/* Pair the title with the return link and the status with the language menu. */
+.content:has(> #last-status) > div {
+    grid-column: 1 / -1;
 }
 
-.content:has(> #last-status) > div[style*="550px"] > .panel {
-    background: transparent !important;
-    border: 0;
-    padding: 0;
+.content:has(> #last-status) > div[style*="550px"],
+.content > div#last-status {
+    grid-column: 1;
 }
 
 .panel h2:has(+ h2) {
@@ -381,23 +392,23 @@ h1, h2, h3, h4 {
     font-weight: 600;
     color: var(--ochre);
     letter-spacing: 0;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
 }
 
 .panel h2 + h2 {
     margin: 0;
-    font-size: clamp(25px, 3vw, 34px);
+    font-size: clamp(23px, 2.7vw, 30px);
 }
 
 .content:has(> #last-status) > div[align="right"] {
-    flex: 0 1 auto;
+    grid-column: 2;
+    justify-self: end;
     width: auto !important;
     color: var(--muted);
     font-size: 13px;
 }
 
 #last-status {
-    flex: 1 1 310px;
     padding: 6px 0 !important;
     background: transparent !important;
     border: none !important;
@@ -410,6 +421,10 @@ h1, h2, h3, h4 {
     margin-right: 4px;
 }
 
+#last-status img[src$="medal_none.png"] {
+    display: none;
+}
+
 #last-status b {
     font-weight: 500;
 }
@@ -418,7 +433,7 @@ h1, h2, h3, h4 {
 #last-status.status-no { color: #a13935; }
 
 #trial-information:not(:empty) {
-    margin: 14px -3px 0;
+    margin: 14px 0 0;
     line-height: 1.2;
 }
 
@@ -428,12 +443,12 @@ form:has(> #choose-language) {
 
 .problem-text {
     width: 100% !important;
-    padding-top: var(--gutter) !important;
-    line-height: 1.75;
+    padding-top: 5px !important;
+    line-height: 1.6;
 }
 
 .problem-text h4 {
-    margin: 2em 0 0.65em;
+    margin: 1.55em 0 0.5em;
     font-size: 15px;
     letter-spacing: 0.01em;
 }
@@ -442,24 +457,39 @@ pre,
 .output-data:not(:empty) {
     box-sizing: border-box;
     overflow-x: auto;
-    padding: 16px 20px;
-    border: 1px solid var(--line);
-    border-radius: 9px;
-    background: #f9f6ee;
     color: var(--ink);
     font-size: 14px;
     font-weight: 400;
     line-height: 1.6;
-    margin: 0.6em 0 1.25em;
+    margin: 0.5em 0 1em;
+}
+
+pre.in, pre.out, .output-data:not(:empty) {
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--paper);
 }
 
 pre.in { border-left: 3px solid #bd9053; }
 pre.out { border-left: 3px solid #6585a4; }
 
-.problem-text .math,
+/* USACO prefers local STIX. Keep MathJax 2's STIX probe at its
+   comparison widths so it selects its own TeX fonts and layout metrics.
+   This runs at page load and leaves rendered formulas untouched. */
+#MathJax_Font_Test[style*="STIXSizeOneSym"][style*="sans-serif"] {
+    font-family: sans-serif !important;
+}
+
+#MathJax_Font_Test[style*="STIXSizeOneSym"][style*="monospace"] {
+    font-family: monospace !important;
+}
+
+/* MathJax also uses span.math inline. Overflow and padding on that
+   span move its baseline, so only scroll block-level equations. */
+.problem-text div.math,
 .problem-text .MathJax_Display {
     overflow-x: auto;
-    overflow-y: hidden;
     padding-block: 4px;
 }
 
@@ -481,7 +511,7 @@ textarea,
     border: 1px solid #cec4b2;
     border-radius: 8px;
     color: var(--navy);
-    padding: 8px 12px;
+    padding: 7px 11px;
 }
 
 button,
@@ -614,38 +644,57 @@ input[type="submit"]:hover {
     right: 5px;
 }
 
-/* Stack the header and controls when space runs short. */
+/* Shrink the tree above the navigation on smaller screens. */
 @media (max-width: 800px) {
+    .shadow1 .content {
+        --header-gap: 28px;
+    }
+
     .content > a:has(> img[src$="usaco_logo.png"]) {
-        left: 50%;
-        transform: translateX(-50%);
-        height: 60px;
+        height: 68px;
+    }
+
+    .content > a > img[src$="usaco_logo.png"] {
+        height: 64px;
+        width: 94px;
+    }
+
+    .navbar {
+        padding: 68px 0 12px;
     }
 
     .navbar ul {
-        padding: 60px 0 10px;
-        min-height: 0;
-        justify-content: center;
-        gap: 2px;
+        width: 100%;
     }
 
     .navbar li a {
         font-size: 14px;
-        padding: 7px;
     }
 }
 
 @media (max-width: 660px) {
+    .content > a:has(> img[src$="usaco_logo.png"])::before {
+        content: "USACO";
+        font-size: 24px;
+    }
+
+    .navbar li a {
+        font-size: clamp(10.5px, 3.3vw, 13px);
+        padding-inline: 0;
+    }
+
     .content:has(> #last-status) > div[align="right"] {
+        grid-column: 1;
+        justify-self: start;
         text-align: left;
     }
 
     .content:has(> #last-status) {
-        row-gap: 12px;
+        grid-template-columns: minmax(0, 1fr);
+        --row-gap: 12px;
     }
 
     .panel .historypanel {
-        padding: 12px;
         gap: 10px;
     }
 
