@@ -115,3 +115,9 @@ int main()
         cout << answer << '\n';
     }
 }
+
+/*
+
+L@ https://chatgpt.com/c/6b31c182-055c-83e8-89fd-00c037afab03
+
+*/
