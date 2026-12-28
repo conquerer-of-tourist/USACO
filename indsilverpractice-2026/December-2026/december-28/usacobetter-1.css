@@ -1,0 +1,656 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap");
+
+/* =========================================
+   USACO — Light tan · Stylus for usaco.org
+   ========================================= */
+
+/* Palette and typography */
+:root {
+    --sand: #f6f1e7;
+    --paper: #fffefa;
+    --wash: #f5efe3;
+    --line: #e1d9c9;
+    --ink: #303641;
+    --navy: #203855;
+    --muted: #676459;
+    --blue: #285a90;
+    --ochre: #8b581f;
+    --gutter: clamp(18px, 3.5vw, 40px);
+    --gap: clamp(16px, 2.2vw, 26px);
+}
+
+/* Use the capitalization of the original text. */
+.navbar li a,
+.panel h2,
+:where(h1, h2, h3, h4, h5, h6, button, input, select) {
+    font-variant-caps: normal !important;
+    text-transform: none !important;
+}
+
+
+:where(
+    html,
+    body,
+    body *:not(
+        .katex,
+        .katex *,
+        .MathJax,
+        .MathJax *,
+        .MathJax_Display,
+        .MathJax_Display *,
+        .MathJax_SVG,
+        .MathJax_SVG *,
+        mjx-container,
+        mjx-container *
+    )
+) {
+    font-family: "Inter", sans-serif !important;
+}
+
+/* Match USACO's own !important rule on .mono and its children. */
+.mono,
+.mono *,
+:is(
+    pre,
+    pre *,
+    code,
+    code *,
+    tt,
+    samp,
+    kbd,
+    textarea,
+    input[type="text"],
+    input[type="number"],
+    .prettyprint,
+    .prettyprint *,
+    .highlight,
+    .highlight *,
+    .hljs,
+    .hljs *,
+    .code,
+    .code *,
+    .codeblock,
+    .codeblock *,
+    .sourceCode,
+    .sourceCode *,
+    .CodeMirror,
+    .CodeMirror *,
+    .cm-editor,
+    .cm-editor *,
+    .ace_editor,
+    .ace_editor *,
+    .syntaxhighlighter,
+    .syntaxhighlighter *
+) {
+    font-family: "JetBrains Mono", monospace !important;
+}
+
+/* Preserve indentation and line breaks */
+pre,
+code {
+    tab-size: 4;
+}
+
+/* Page layout. The old wrappers have inline widths, floats and
+   negative offsets. Leave positioning inside each section alone. */
+body {
+    margin: 0;
+    background: var(--sand);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+::selection {
+    background: #fae1ae;
+    color: #25211c;
+}
+
+.shadow1,
+.shadow1 .content {
+    width: 100%;
+    background: transparent;
+    box-shadow: none;
+}
+
+.shadow1 {
+    max-width: 1080px;
+    padding: 0 var(--gutter) 64px;
+    box-sizing: border-box;
+}
+
+.shadow1 .content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--gap);
+    text-align: left;
+}
+
+.content > br {
+    display: none;
+}
+
+.content > div[style*="float"] {
+    box-sizing: border-box;
+    inset: auto !important;
+    width: 100% !important;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Overview and FAQ have a sidebar. History has two equal columns. */
+.content:has(> div[style*="300px"]) > div[style*="550px"] {
+    flex: 2 1 480px;
+}
+
+.content > div[style*="300px"] {
+    flex: 1 1 300px;
+}
+
+.content > div[style*="430px"] {
+    flex: 1 1 360px;
+}
+
+/* Masthead. Show the tree on the right of USACO's own banner. */
+.content > a:has(> img[src$="usaco_logo.png"]) {
+    position: absolute;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    height: 76px;
+    color: var(--navy);
+    text-decoration: none;
+}
+
+.content > a > img[src$="usaco_logo.png"] {
+    height: 43px;
+    width: 61px;
+    object-fit: cover;
+    object-position: 94% center;
+    mix-blend-mode: multiply;
+}
+
+.content > a:has(> img[src$="usaco_logo.png"])::after {
+    content: "USACO";
+    margin-left: 9px;
+    font-size: 24px;
+    letter-spacing: -0.045em;
+    font-weight: 800;
+}
+
+.navbar {
+    top: auto;
+    width: 100%;
+    margin-bottom: 8px;
+    background: var(--paper);
+    box-shadow: 0 0 0 100vw var(--paper);
+    clip-path: inset(0 -100vw);
+    border-bottom: 1px solid var(--line);
+}
+
+.navbar ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    min-height: 76px;
+    gap: 4px clamp(4px, 1.2vw, 18px);
+    margin: 0;
+    padding-left: 170px;
+}
+
+.navbar li a {
+    display: block;
+    float: none;
+    width: auto;
+    margin: 0;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--navy);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.navbar li a:hover,
+.navbar li a:focus-visible {
+    background: var(--wash);
+    color: var(--ochre);
+}
+
+a:any-link,
+.panel a:any-link {
+    color: var(--blue);
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 1px;
+    text-decoration-color: #b1c3d3;
+}
+
+a:any-link:hover,
+.panel a:any-link:hover {
+    color: var(--ochre);
+    text-decoration-color: currentColor;
+}
+
+/* Reading surfaces */
+.panel,
+.problem-text {
+    box-sizing: border-box;
+    padding: var(--gutter);
+    background: var(--paper) !important;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+
+.panel + .panel {
+    margin-top: var(--gap);
+}
+
+.panel > :first-child,
+.problem-text #probtext-text > p:first-child {
+    margin-top: 0;
+}
+
+.panel > :last-child,
+.problem-text #probtext-text > p:last-child {
+    margin-bottom: 0;
+}
+
+h1, h2, h3, h4 {
+    color: var(--navy);
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+.panel h2 {
+    font-size: clamp(22px, 2.2vw, 27px);
+    line-height: 1.3;
+    margin: 1.4em 0 0.65em;
+}
+
+.panel h2:first-child {
+    margin-top: 0;
+}
+
+.panel :is(b, strong), .problem-text strong {
+    font-weight: 600;
+}
+
+.panel img,
+.problem-text img {
+    max-width: 100%;
+    height: auto;
+    vertical-align: middle;
+}
+
+.panel img[width="100%"] {
+    border: none;
+    border-radius: 9px;
+}
+
+.sponsors span {
+    max-width: 100%;
+}
+
+.content > div[style*="300px"] .panel {
+    padding: 24px;
+    font-size: 14px;
+}
+
+.content > div[style*="300px"] h2,
+.historypanel h2 {
+    font-size: 20px;
+}
+
+/* Archive and contest results */
+.content > div:has(> h3 + p > a[href*="results"]) {
+    padding-bottom: 1em;
+    text-align: center;
+}
+
+.content > div > h3 {
+    margin: 1.6em 0 0.5em;
+}
+
+.content > div > h3 ~ p {
+    margin: 0.3em 0;
+}
+
+.panel.historypanel {
+    padding: 16px 20px;
+    margin: 10px 0;
+    color: var(--ink);
+    border-radius: 10px;
+}
+
+.panel .historypanel {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 14px;
+}
+
+.panel .historypanel:hover {
+    border-color: #bdad92;
+    background: #fcf8ef !important;
+}
+
+.historypanel > div:has(> h1) {
+    padding: 0 !important;
+}
+
+.historypanel h1 {
+    display: grid !important;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    background: var(--wash);
+    color: var(--ochre);
+    font-size: 18px;
+    border-radius: 50%;
+}
+
+.historypanel b {
+    color: var(--navy);
+    font-size: 16px;
+}
+
+/* Problem heading, actions and statement */
+.content:has(> #last-status) {
+    max-width: 940px;
+    margin: auto;
+    row-gap: 20px;
+}
+
+.content:has(> #last-status) > div[style*="550px"] {
+    flex: 1 1 400px;
+}
+
+.content:has(> #last-status) > div[style*="550px"] > .panel {
+    background: transparent !important;
+    border: 0;
+    padding: 0;
+}
+
+.panel h2:has(+ h2) {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ochre);
+    letter-spacing: 0;
+    margin-bottom: 6px;
+}
+
+.panel h2 + h2 {
+    margin: 0;
+    font-size: clamp(25px, 3vw, 34px);
+}
+
+.content:has(> #last-status) > div[align="right"] {
+    flex: 0 1 auto;
+    width: auto !important;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+#last-status {
+    flex: 1 1 310px;
+    padding: 6px 0 !important;
+    background: transparent !important;
+    border: none !important;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+#last-status img {
+    vertical-align: middle;
+    margin-right: 4px;
+}
+
+#last-status b {
+    font-weight: 500;
+}
+
+#last-status.status-yes { color: #24643d; }
+#last-status.status-no { color: #a13935; }
+
+#trial-information:not(:empty) {
+    margin: 14px -3px 0;
+    line-height: 1.2;
+}
+
+form:has(> #choose-language) {
+    padding: 0 !important;
+}
+
+.problem-text {
+    width: 100% !important;
+    padding-top: var(--gutter) !important;
+    line-height: 1.75;
+}
+
+.problem-text h4 {
+    margin: 2em 0 0.65em;
+    font-size: 15px;
+    letter-spacing: 0.01em;
+}
+
+pre,
+.output-data:not(:empty) {
+    box-sizing: border-box;
+    overflow-x: auto;
+    padding: 16px 20px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: #f9f6ee;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+    margin: 0.6em 0 1.25em;
+}
+
+pre.in { border-left: 3px solid #bd9053; }
+pre.out { border-left: 3px solid #6585a4; }
+
+.problem-text .math,
+.problem-text .MathJax_Display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-block: 4px;
+}
+
+/* Forms */
+button, input, select, textarea {
+    box-sizing: border-box;
+    max-width: 100%;
+    font-size: 14px;
+    line-height: 1.4;
+    accent-color: var(--blue);
+}
+
+button,
+input:is([type="submit"], [type="button"], [type="text"], [type="number"], [type="password"], [type="email"]),
+select,
+textarea,
+::file-selector-button {
+    background: var(--paper) !important;
+    border: 1px solid #cec4b2;
+    border-radius: 8px;
+    color: var(--navy);
+    padding: 8px 12px;
+}
+
+button,
+input:is([type="submit"], [type="button"]),
+select,
+::file-selector-button {
+    font-weight: 500;
+    cursor: pointer;
+}
+
+button:hover,
+input[type="button"]:hover,
+select:hover,
+::file-selector-button:hover {
+    background: var(--wash) !important;
+    border-color: #aa9878;
+}
+
+input[type="submit"] {
+    border-color: var(--navy);
+    background: var(--navy) !important;
+    color: white;
+}
+
+input[type="submit"]:hover {
+    background: var(--blue) !important;
+}
+
+:is(button, input, textarea, select):disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+}
+
+.field label,
+.field2 label {
+    font-weight: 500;
+    margin: 6px 0;
+}
+
+#login-form .field input,
+#login-form .field button {
+    width: 100%;
+}
+
+#login-form .forgotpass {
+    margin: 6px 0;
+    text-align: right;
+    font-size: 13px;
+}
+
+#login-form button {
+    margin-top: 8px;
+}
+
+/* Submission tiles stay inline so USACO can wrap links and tooltips. */
+#trial-information .trial-result {
+    display: inline-block;
+    position: relative;
+    vertical-align: top;
+    box-sizing: border-box;
+    width: 80px;
+    height: 60px;
+    padding: 5px;
+    margin: 3px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background-color: var(--paper);
+    overflow: hidden;
+}
+
+#trial-information .trial-result,
+#trial-information .trial-result * {
+    font-family: "JetBrains Mono", monospace !important;
+    text-decoration: none;
+}
+
+#trial-information a.masterTooltip {
+    text-decoration: none;
+}
+
+#trial-information .trial-status-yes {
+    background-color: #eaf6eb;
+    color: #23643b;
+    border-color: #c6e3ca;
+}
+
+#trial-information .trial-status-no {
+    background-color: #fcebea;
+    color: #a23434;
+    border-color: #f1ceca;
+}
+
+#trial-information .trial-status-partial {
+    background-color: #fff3d5;
+    color: #805110;
+    border-color: #ecd6a6;
+}
+
+#trial-information .res-symbol {
+    position: absolute;
+    inset: 5px 0 auto;
+    margin: 0;
+    text-align: center;
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+#trial-information .trial-num {
+    position: absolute;
+    inset: auto auto 6px 6px;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+    margin: 0;
+}
+
+#trial-information .trial-result > div:not(.res-symbol, .trial-num) {
+    font-size: 10px;
+    line-height: 1.15;
+}
+
+#trial-information .info {
+    bottom: 5px;
+    right: 5px;
+}
+
+/* Stack the header and controls when space runs short. */
+@media (max-width: 800px) {
+    .content > a:has(> img[src$="usaco_logo.png"]) {
+        left: 50%;
+        transform: translateX(-50%);
+        height: 60px;
+    }
+
+    .navbar ul {
+        padding: 60px 0 10px;
+        min-height: 0;
+        justify-content: center;
+        gap: 2px;
+    }
+
+    .navbar li a {
+        font-size: 14px;
+        padding: 7px;
+    }
+}
+
+@media (max-width: 660px) {
+    .content:has(> #last-status) > div[align="right"] {
+        text-align: left;
+    }
+
+    .content:has(> #last-status) {
+        row-gap: 12px;
+    }
+
+    .panel .historypanel {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .field2 label {
+        display: block;
+        width: auto;
+    }
+}
