@@ -84,22 +84,31 @@ int main()
         int Y = curr.y;
         grid[X][Y] = 0;
 
-        int ogCounter = counter;
+        // if ((X > 0 && visited[X - 1][Y]) ||
+        //     (Y > 0 && visited[X][Y - 1]) ||
+        //     (Y < n - 1 && visited[X][Y + 1]) ||
+        //     (X < n - 1 && visited[X + 1][Y])) {
 
-        if (X > 0 && visited[X - 1][Y] && (grid[X - 1][Y] == 0 || grid[X - 1][Y] == 3)) {
-            dfs(grid, visited, X - 1, Y);
-        }
-        if (Y > 0 && visited[X][Y - 1] && (grid[X][Y - 1] == 0 || grid[X][Y - 1] == 2)) {
-            dfs(grid, visited, X, Y - 1);
-        }
-        if (X < n - 1 && visited[X + 1][Y] && (grid[X + 1][Y] == 0 || grid[X + 1][Y] == 1)) {
-            dfs(grid, visited, X + 1, Y);
-        }
-        if (Y < n - 1 && visited[X][Y + 1] && (grid[X][Y + 1] == 0 || grid[X][Y + 1] == 4)) {
-            dfs(grid, visited, X, Y + 1);
+        //         // if (X > 0 && (grid[X - 1][Y] == 0 || grid[X - 1][Y] == 3))
+        //         //     dfs(grid, visited, X - 1, Y);
+        //         // if (Y > 0 && (grid[X][Y - 1] == 0 || grid[X][Y - 1] == 2))
+        //         //     dfs(grid, visited, X, Y - 1);
+        //         // if (X < n - 1 && (grid[X + 1][Y] == 0 || grid[X + 1][Y] == 1))
+        //         //     dfs(grid, visited, X + 1, Y);
+        //         // if (Y < n - 1 && (grid[X][Y + 1] == 0 || grid[X][Y + 1] == 4))
+        //         //     dfs(grid, visited, X, Y + 1);
+
+        //     dfs(grid, visited, X, Y);
+        // }
+
+        if (X == 0 || X == n - 1 || Y == 0 || Y == n - 1 ||
+            visited[X - 1][Y] || visited[X + 1][Y] ||
+            visited[X][Y - 1] || visited[X][Y + 1]) {
+
+            dfs(grid, visited, X, Y);
         }
 
-        answers[i + 1] = counter + ((ogCounter < counter) ? 1 : 0);
+        answers[i + 1] = counter;
     }
 
     for (int i = q - 1; i >= 0; i--) {
