@@ -26,12 +26,12 @@ int main()
         pW[i + 1] = pW[i] + ((s[i] == 'W') ? 1 : 0);
     }
 
-    for (int i = 0; i < q; i++) {
+    while (q--) {
         int a, b;
         cin >> a >> b;
-        int c = (pC[a] - pC[b - 1]) % 2;
-        int o = (pO[a] - pO[b - 1]) % 2;
-        int w = (pW[a] - pW[b - 1]) % 2;
+        int c = (pC[b] - pC[a - 1]) % 2;
+        int o = (pO[b] - pO[a - 1]) % 2;
+        int w = (pW[b] - pW[a - 1]) % 2;
         if (c != o && c != w) {
             cout << "Y";
         }
