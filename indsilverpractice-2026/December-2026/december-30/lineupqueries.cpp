@@ -50,6 +50,11 @@ void type2() {
     ll state = t + pos;
     ll currPos = 0;
     while (true) {
+        if (state == 1) {
+            cout << 0 << '\n';
+            return;
+        }
+        
         if ((state % 3) == 2) {
             cout << (state + 1) / 3 << '\n';
             return;
