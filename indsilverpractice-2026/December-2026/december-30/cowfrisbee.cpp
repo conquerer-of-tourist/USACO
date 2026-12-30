@@ -36,3 +36,9 @@ int main()
     }
     cout << answer << '\n';
 }
+
+/*
+
+Link @ https://chatgpt.com/share/6b355e1e-10cc-83e8-b386-f0463fff0be0
+
+*/
