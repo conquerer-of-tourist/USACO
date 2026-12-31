@@ -1,0 +1,221 @@
+/* Codeforces for Stylus
+   Create a style with "Applies to" set to "URLs on the domain" → codeforces.com.
+   Paste this entire file. If both fonts are installed locally, the import is optional. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..700&display=swap");
+
+:root {
+    --cf-sans: "Inter", system-ui, sans-serif;
+    --cf-mono: "JetBrains Mono", Menlo, Consolas, monospace;
+    --cf-blue: #3b5998;
+    --cf-line: #b9c1ce;
+    --cf-radius: 6px;
+}
+
+/* Set fonts on text containers so math, icons and syntax colors stay intact. */
+body, input, select, textarea, button, ::file-selector-button,
+.ttypography, .ttypography :is(h1, h2, h3, h4, h5, h6, blockquote, cite, q),
+.alert, .blog-entry-section-name, span.participant,
+.roundbox :is(.top-links, .bottom-links),
+.menu-list li, .second-level-menu-list li,
+.problem-statement, .problem-statement :is(.title, .section-title),
+.tex-font-style-sf, .tex-font-style-part, .tex-font-style-chapter {
+    font-family: var(--cf-sans) !important;
+}
+
+pre, code, tt, kbd, samp, .ttypography var,
+.monospaced, .prettyprint, .lstlisting, .text-verb, .verbatim, .tex-font-style-tt,
+.problem-statement .sample-tests, .test-form-item textarea,
+textarea[name="source"], #sourceCodeTextarea, .CodeMirror, .ace_editor {
+    font-family: var(--cf-mono) !important;
+    font-variant-ligatures: none;
+}
+
+/* Keep Codeforces' root font size, column widths and compact table rows. */
+@media screen {
+    div.ttypography :is(p, li), .problem-statement :is(p, li) {
+        line-height: 1.65;
+    }
+
+    .problem-statement {
+        font-size: 15px;
+    }
+
+    .problem-statement .header {
+        line-height: 1.45;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .problem-statement .header .title {
+        font-weight: 700;
+        letter-spacing: -0.025em;
+    }
+
+    .problem-statement .section-title, .roundbox .caption, .datatable th {
+        font-weight: 650;
+        letter-spacing: -0.012em;
+    }
+
+    .datatable, .rtable, .pagination, .countdown {
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* Inter is wider than Cuprum. Use the original title case to fit the menu. */
+    .menu-list li {
+        margin-right: clamp(9px, 1.1vw, 16px);
+    }
+
+    .menu-list li a, .second-level-menu-list li a {
+        text-transform: none;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        line-height: 20px;
+    }
+
+    .menu-list li a {
+        font-size: clamp(12px, 1.2vw, 14px);
+    }
+
+    .second-level-menu-list li a {
+        font-size: 12px;
+        margin-inline: clamp(3px, 1vw - 6px, 6px);
+    }
+
+    .menu-list li:not(.item-highlighted) a:is(:hover, :focus-visible),
+    .menu-list li.current:not(.item-highlighted) a {
+        color: var(--cf-blue);
+    }
+
+    /* Retain the link, handle, verdict and visited colors supplied by the site. */
+    a[href] {
+        text-underline-offset: 0.18em;
+        text-decoration-thickness: 1px;
+        text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+    }
+
+    a[href]:hover {
+        text-decoration-color: currentColor;
+    }
+
+    /* Replace the solid red hover block on links in statements and editorials. */
+    div.ttypography a[href]:is(:hover, :focus) {
+        background-color: transparent;
+        color: var(--cf-blue);
+        text-decoration-line: underline;
+    }
+
+    .pagination .page-index {
+        border-radius: 4px;
+    }
+
+    .pagination .page-index:not(.active):hover {
+        background-color: #def;
+    }
+
+    /* Keep the search icon, native select arrows and existing field widths. */
+    input:is([type="text"], [type="number"], [type="password"], [type="email"],
+             [type="url"], [type="search"], .search, .search-large),
+    textarea:not(.ace_text-input, .CodeMirror textarea), select {
+        border: 1px solid var(--cf-line);
+        border-radius: var(--cf-radius);
+        box-shadow: inset 0 1px 2px #00000008;
+    }
+
+    input:is([type="text"], [type="password"], [type="email"], [type="url"]):not(.search, .search-large),
+    select {
+        box-sizing: border-box;
+        padding: 0.28em 0.45em;
+    }
+
+    input.search {
+        font-size: 12px;
+        width: 8em;
+        padding-block: 3px;
+        background-position: 4px center;
+        padding-left: 24px;
+    }
+
+    input:is([type="checkbox"], [type="radio"]) {
+        accent-color: var(--cf-blue);
+    }
+
+    /* Text buttons only. Leave editor tools, icon buttons and window controls alone. */
+    input:is([type="submit"], [type="button"], [type="reset"]),
+    button:not([class*="icon"], [aria-label], .ui-button, [title]),
+    input::file-selector-button {
+        box-sizing: border-box;
+        height: auto !important;
+        padding: 0.38em 0.9em !important;
+        border: 1px solid var(--cf-line);
+        border-radius: var(--cf-radius);
+        background: #f5f5f5;
+        color: #222;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.35;
+        box-shadow: 0 1px 2px #00000012;
+        cursor: pointer;
+    }
+
+    input[type="submit"], button[type="submit"]:not([class*="icon"], [aria-label], .ui-button, [title]) {
+        color: white;
+        background: var(--cf-blue);
+        border-color: var(--cf-blue);
+    }
+
+    input:is([type="submit"], [type="button"], [type="reset"]):enabled:hover,
+    button:not([class*="icon"], [aria-label], .ui-button, [title]):enabled:hover,
+    input:enabled::file-selector-button:hover {
+        filter: brightness(0.94);
+    }
+
+    :is(input, button, select, textarea):disabled {
+        cursor: not-allowed;
+        opacity: 0.6;
+        box-shadow: none;
+    }
+
+    :is(a[href], button, input, select, textarea, [tabindex]):focus-visible {
+        outline: 2px solid var(--cf-blue) !important;
+        outline-offset: 2px;
+    }
+
+    /* Sample text keeps its exact spacing and Codeforces' test-case highlights. */
+    .problem-statement .sample-tests :is(.input, .output, .interaction-log) {
+        border-color: var(--cf-line);
+    }
+
+    .problem-statement .sample-tests .title {
+        padding: 5px 10px;
+        border-color: var(--cf-line);
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 22px;
+        text-transform: capitalize;
+    }
+
+    .problem-statement .sample-tests pre {
+        font-size: 14px;
+        line-height: 1.5;
+        padding: 7px 10px;
+        white-space: pre;
+        overflow-x: auto;
+    }
+
+    .sample-tests .input-output-copier {
+        padding: 0 7px;
+        border: 1px solid var(--cf-line);
+        border-radius: 5px;
+        color: var(--cf-blue);
+        background: white;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 20px;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .sample-tests .input-output-copier:hover {
+        border-color: var(--cf-blue);
+        background: #def;
+    }
+}
