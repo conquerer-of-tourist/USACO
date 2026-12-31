@@ -68,3 +68,10 @@ int main()
         cout << ((possible[i] == 1) ? 1 : 0) << ((i == k - 1) ? "\n" : "");
     }
 }
+
+/*
+
+    Link @
+    https://chatgpt.com/share/6b36b6ce-a948-83e8-ba02-0c531272390a
+
+*/
