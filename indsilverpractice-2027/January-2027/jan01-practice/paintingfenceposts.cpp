@@ -159,3 +159,10 @@ int main()
         cout << diffs[inpath[i]] << '\n';
     }
 }
+
+/*
+
+no summary heres the link
+L @ https://chatgpt.com/c/6b38022d-2a7c-83e8-b62a-b9f361ee778d
+
+*/
