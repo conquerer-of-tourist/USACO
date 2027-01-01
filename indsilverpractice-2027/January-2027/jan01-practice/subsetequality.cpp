@@ -25,13 +25,7 @@ bool check(int x, int y) {
         if (b[i] == x || b[i] == y) v2.push_back(b[i]);
     }
 
-    if (v1.size() != v2.size()) {
-        return false;
-    }
-    for (int i = 0; i < v1.size(); i++) {
-        if (v1[i] != v2[i]) return false;
-    }
-    return true;
+    return v1 == v2;
 }
 
 int main()
@@ -42,15 +36,15 @@ int main()
     n = A.size();
     m = B.size();
     for (int i = 0; i < n; i++) {
-        a.push_back(a[i] - 'a');
+        a.push_back(A[i] - 'a');
     }
     for (int i = 0; i < m; i++) {
-        b.push_back(b[i] - 'a');
+        b.push_back(B[i] - 'a');
     }
 
-    vector<vector<bool>> works (17, vector<bool> (17));
-    for (int i = 0; i < 17; i++) {
-        for (int j = i + 1; j < 17; j++) {
+    vector<vector<bool>> works (18, vector<bool> (18));
+    for (int i = 0; i < 18; i++) {
+        for (int j = i; j < 18; j++) {
             works[i][j] = check(i, j);
             works[j][i] = works[i][j];
         }
@@ -65,10 +59,14 @@ int main()
         int sz = query.size();
         bool finished = false;
         for (int i = 0; i < sz; i++) {
-            for (int j = i + 1; j < sz; j++) {
-                if (!works[i][j]) {
+            if (finished) break;
+            for (int j = i; j < sz; j++) {
+                int x = query[i] - 'a';
+                int y = query[j] - 'a';
+                if (!works[x][y]) {
                     cout << "N";
                     finished = true;
+                    break;
                 }
             }
         }
